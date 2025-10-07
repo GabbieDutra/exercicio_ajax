@@ -1,0 +1,54 @@
+body {
+    background-color: #424242;
+    color: #f0f0f0;
+    font-family: "SUSE Mono", sans-serif;
+    font-weight: bold;
+    font-style: normal;
+}
+
+.container {
+    padding: 2rem;
+}
+
+input, button {
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    margin-right: 8px;
+    font-family: "SUSE Mono", sans-serif;
+}
+
+input {
+    background-color: #4b4b4b;
+    color: #fff;
+    font-family: "SUSE Mono", sans-serif;
+}
+
+button {
+    background-color: #ff0000;
+    color: #fff;
+    cursor: pointer;
+    font-family: "SUSE Mono", sans-serif;
+}
+
+button:hover {
+    background-color: #b95a5a;
+    font-family: "SUSE Mono", sans-serif;
+}
+
+#resultado {
+    background-color: #250b0b;
+    padding: 1rem;
+    border-radius: 6px;
+    margin-top: 20px;
+    font-family: "SUSE Mono", sans-serif;
+}
+
+p {
+    margin: 0.3rem 0;
+}
+
+.text-danger {
+    color: #ff6e6e;
+    font-family: "SUSE Mono", sans-serif;
+}
