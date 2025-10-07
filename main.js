@@ -1,29 +1,35 @@
 async function buscar() {
-        const username = document.getElementById('user').value.trim();
-        const resultado = document.getElementById('resultado');
+    const username = document.getElementById('user').value.trim();
+    const resultado = document.getElementById('resultado');
 
     if (!username) {
-        alert('Digite o nome de usuário do Github');
+        alert('Digite o nome de usuário do GitHub');
         return;
     }
 
-    const url = `https://lichess.org/api/user/${username}`;
+    const url = `https://api.github.com/users/${username}`;
 
     try {
-    const resposta = await fetch(url);
-    if (!resposta.ok) throw new Error('Usuário não encontrado');
-    const data = await resposta.json();
+        resultado.classList.remove("d-none");
+        resultado.innerHTML = "<p>Carregando...</p>";
 
-    resultado.innerHTML = `
-        <p><strong>Usuário:</strong> ${data.username}</p>
-        <p><strong>Blitz:</strong> ${data.perfs.blitz.rating} (${data.perfs.blitz.games} partidas)</p>
-        <p><strong>Bullet:</strong> ${data.perfs.bullet.rating} (${data.perfs.bullet.games} partidas)</p>
-        <p><strong>Rápido:</strong> ${data.perfs.rapid.rating} (${data.perfs.rapid.games} partidas)</p>
-        <p><strong>Clássico:</strong> ${data.perfs.classical.rating} (${data.perfs.classical.games} partidas)</p>
-        <p><strong>Conta criada:</strong> ${new Date(data.createdAt).toLocaleDateString()}</p>
-        <p><strong>Último acesso:</strong> ${new Date(data.seenAt).toLocaleDateString()}</p>
-    `;
-    resultado.classList.remove("d-none");
+        const resposta = await fetch(url);
+        if (!resposta.ok) throw new Error('Usuário não encontrado');
+
+        const data = await resposta.json();
+
+        resultado.innerHTML = `
+            <div class="perfil">
+                <img src="${data.avatar_url}" alt="Avatar de ${data.login}">
+                <h2>${data.name || data.login}</h2>
+                <p>${data.bio || "Sem biografia disponível"}</p>
+                <p><strong>Repositórios:</strong> ${data.public_repos}</p>
+                <p><strong>Seguidores:</strong> ${data.followers}</p>
+                <p><strong>Seguindo:</strong> ${data.following}</p>
+                <p><strong>Localização:</strong> ${data.location || "Não informada"}</p>
+                <a href="${data.html_url}" target="_blank">Ver perfil no GitHub</a>
+            </div>
+        `;
     } catch (err) {
         resultado.innerHTML = `<p class="text-danger">${err.message}</p>`;
         resultado.classList.remove("d-none");
